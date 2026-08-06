@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>栗子桌面宠物</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航 -->
+    <nav id="nav">
+      <div class="nav-title">栗子桌面宠物</div>
+      <div class="nav-tabs">
+        <button class="nav-tab active" data-page="home">首页</button>
+        <button class="nav-tab" data-page="chat">对话</button>
+        <button class="nav-tab" data-page="pet-settings">精灵设置</button>
+        <button class="nav-tab" data-page="sys-settings">系统设置</button>
+        <button class="nav-tab" data-page="more">提醒事项</button>
+      </div>
+    </nav>
+
+    <!-- 首页 -->
+    <div id="page-home" class="page active">
+      <div class="home-hero">
+        <div class="home-preview" id="pet-preview">
+          <canvas id="preview-canvas" width="200" height="220"></canvas>
+        </div>
+        <div class="home-info">
+          <h2 id="home-pet-name">栗子</h2>
+          <p id="home-pet-desc">正在桌面上活动 ✨</p>
+          <div class="home-actions">
+            <button id="btn-toggle-pet" class="btn-primary">显示/隐藏精灵</button>
+          </div>
+          <div class="home-status">
+            <span id="status-api">🔑 API: 检查中...</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 对话页 -->
+    <div id="page-chat" class="page">
+      <div class="chat-container">
+        <div class="chat-toolbar">
+          <button id="btn-new-session" class="btn">🆕 新会话</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-empty">点击桌面精灵开始聊天，或在此输入消息 💬</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chat-input" placeholder="输入消息..." class="chat-input">
+          <button id="chat-send" class="btn-primary">发送</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 精灵设置 -->
+    <div id="page-pet-settings" class="page">
+      <div class="settings-scroll">
+        <div class="settings-card">
+          <h3>AI 人设（System Prompt）</h3>
+          <textarea id="set-prompt" rows="4" placeholder="描述精灵的性格和说话方式..."></textarea>
+          <button id="set-save-prompt">保存人设（自动新会话）</button>
+          <span class="hint" id="set-prompt-status"></span>
+        </div>
+
+        <div class="settings-card">
+          <h3>精灵形象</h3>
+          <label>从 petdex.dev 安装</label>
+          <div class="input-row">
+            <input type="text" id="set-petdex-url" placeholder="https://petdex.dev/pets/...">
+            <button id="set-petdex-install">安装</button>
+          </div>
+          <span class="hint">粘贴 petdex.dev 宠物链接，自动下载并安装</span>
+          <hr style="margin:10px 0;border-color:#E8ECF0;">
+          <label>本地精灵包</label>
+          <div class="input-row">
+            <span class="hint" id="set-pet-path">默认: imgs/</span>
+          </div>
+          <div class="input-row">
+            <button id="set-pick-dir">选择文件夹</button>
+            <button id="set-convert">重新生成精灵</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>动画</h3>
+          <label>帧速：<span id="set-framedur-val">120</span>ms</label>
+          <input type="range" id="set-framedur" min="50" max="300" step="10" value="120">
+        </div>
+
+        <div class="settings-card">
+          <h3>行为</h3>
+          <label><input type="checkbox" id="set-roaming"> 允许漫游</label>
+          <br>
+          <label>移动速度：<span id="set-speed-val">1.5</span>x</label>
+          <input type="range" id="set-speed" min="0.5" max="4" step="0.1" value="1.5">
+        </div>
+      </div>
+    </div>
+
+    <!-- 系统设置 -->
+    <div id="page-sys-settings" class="page">
+      <div class="settings-scroll">
+        <div class="settings-card">
+          <h3>API Key</h3>
+          <div class="input-row">
+            <input type="password" id="set-apikey" placeholder="输入 DeepSeek API key...">
+            <button id="set-save-key">保存</button>
+            <button id="set-clear-key">清除</button>
+          </div>
+          <span class="hint" id="set-key-status"></span>
+        </div>
+
+        <div class="settings-card">
+          <h3>代理</h3>
+          <input type="text" id="set-proxy" placeholder="如 http://proxy:8080，留空自动检测">
+          <span class="hint">公司网络无法直连时填写，重启生效</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 提醒事项 -->
+    <div id="page-more" class="page">
+      <div class="settings-scroll">
+        <div class="settings-card">
+          <h3>🔄 循环提醒</h3>
+          <p style="color:#99AAA8;font-size:12px;margin-bottom:10px;">每隔指定分钟数提醒一次</p>
+          <div id="reminder-list"></div>
+          <div class="input-row reminder-add-row">
+            <input type="text" id="reminder-msg" placeholder="提醒内容，如：该喝水了！💧">
+            <div class="interval-box">
+              <input type="number" id="reminder-interval" value="60" min="1">
+              <span>分钟</span>
+            </div>
+            <button id="reminder-add">添加</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>📅 定时提醒</h3>
+          <p style="color:#99AAA8;font-size:12px;margin-bottom:10px;">指定日期时间，到点提醒一次</p>
+          <div id="once-list"></div>
+          <div class="input-row reminder-add-row">
+            <input type="text" id="once-msg" placeholder="提醒内容，如：开会 📋">
+            <input type="datetime-local" id="once-time">
+            <button id="once-add">添加</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

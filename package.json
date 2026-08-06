@@ -1,0 +1,29 @@
+{
+  "name": "chestnut",
+  "version": "1.0.0",
+  "description": "栗子 - 一只会写代码的粉色桌面像素精灵",
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "desktop-pet",
+    "electron",
+    "pixel-art"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "canvas": "^3.2.3",
+    "electron-store": "^8.2.0",
+    "sharp": "^0.35.3"
+  },
+  "devDependencies": {
+    "electron": "^43.3.0",
+    "electron-builder": "^26.15.3"
+  }
+}

@@ -1,0 +1,37 @@
+appId: com.chestnut.pet
+productName: Chestnut
+copyright: Copyright © 2026
+
+directories:
+  output: release
+  buildResources: assets
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Chestnut
+  uninstallDisplayName: Chestnut
+  deleteAppDataOnUninstall: true
+
+files:
+  - src/**/*
+  - scripts/convert-pet.js
+  - scripts/convert-v2.js
+  - imgs/**
+  - assets/sprites/current/**
+  - node_modules/**/*
+  - package.json
+  - "!node_modules/electron/dist/**/*.pdb"
+  - "!node_modules/canvas/build/**"
+  - "!node_modules/sharp/build/**"
+
+asar: true
